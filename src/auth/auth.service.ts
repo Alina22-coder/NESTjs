@@ -32,10 +32,10 @@ export class AuthService {
     username: string,
     password: string,
   ): Promise<User> {
-    const user = this.userRepository.findOneBy({ username });
+    const user = await this.userRepository.findOneBy({ username });
 
-    if (!user || (await user).validatePassword(password)) {
-      throw new UnauthorizedException('Invalid cretentials');
+    if (!user || !(await user.validatePassword(password))) {
+      throw new UnauthorizedException('Invalid credentials');
     }
 
     return user;
